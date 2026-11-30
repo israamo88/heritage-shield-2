@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heritage Shield — حالة الدليل | Evidence Status</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5b6675;--line:#dde2e8;--navy:#1b2a4a;
+--ok:#1f7a4d;--okbg:#e4f4ec;--part:#0b6b88;--partbg:#e1f1f7;--inc:#8a5a00;--incbg:#fdf0d5;--un:#555e6b;--unbg:#eceff3;--bad:#a02828;--badbg:#fbe4e4;--ref:#4b4f8a;--refbg:#e9e9f7}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e8ecf1;--mut:#9aa6b5;--line:#2c3541;--navy:#0e1a33;
+--okbg:#12362a;--ok:#6fd0a0;--partbg:#0f3341;--part:#74c6e2;--incbg:#3b2d0a;--inc:#f0c36a;--unbg:#262d38;--un:#aab4c2;--badbg:#431b1b;--bad:#f09a9a;--refbg:#25264a;--ref:#aeb0f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:20px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+nav{display:flex;gap:6px;flex-wrap:wrap} nav button,.lang{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+nav button.on{background:#fff;color:var(--navy);font-weight:600}
+main{max-width:1100px;margin:16px auto;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:17px} .card h3{margin:14px 0 6px;font-size:15px}
+.note{background:var(--incbg);color:var(--inc);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:12px;font-weight:600;white-space:nowrap}
+.b-tested{background:var(--okbg);color:var(--ok)} .b-partial{background:var(--partbg);color:var(--part)} .b-inconclusive{background:var(--incbg);color:var(--inc)}
+.b-untested{background:var(--unbg);color:var(--un)} .b-invalid{background:var(--badbg);color:var(--bad)} .b-reference{background:var(--refbg);color:var(--ref)}
+#map{height:380px;border-radius:8px;border:1px solid var(--line)} .nomap{padding:30px;text-align:center;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.site{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--card)} .site h3{margin:0 0 2px;font-size:15px} .site .sub{color:var(--mut);font-size:12px;margin-bottom:8px}
+.claim{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px} .claim:first-of-type{border-top:0}
+.tw{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:13px} th,td{border:1px solid var(--line);padding:6px 9px;text-align:start} th{background:var(--unbg)}
+td.n,th.n{text-align:center;direction:ltr}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px} .kpi b{display:block;font-size:22px;direction:ltr;unicode-bidi:plaintext} .kpi span{font-size:12px;color:var(--mut)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+ul{padding-inline-start:20px;margin:6px 0} li{margin:3px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 14px 30px;color:var(--mut);font-size:12px}
+svg text{fill:var(--ink);font-size:11px}
+
+:root{--gold:#b8893b}
+header{background:linear-gradient(135deg,#14213d 0%,#1b2a4a 55%,#27406b 100%);border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px} .brand svg{flex:none}
+header h1{font-size:22px;letter-spacing:.2px}
+.hero{max-width:1100px;margin:-14px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;position:relative}
+.hk{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:10px 14px;box-shadow:0 2px 8px rgba(20,33,61,.08)}
+.hk b{display:block;font-size:24px;color:var(--navy);direction:ltr;unicode-bidi:plaintext} .hk span{font-size:12px;color:var(--mut)}
+@media (prefers-color-scheme:dark){.hk b{color:#fff}}
+.card{box-shadow:0 1px 4px rgba(20,33,61,.06)} .card h2{border-inline-start:4px solid var(--gold);padding-inline-start:10px}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.loc div{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)} .loc h4{margin:2px 6px 0;font-size:13px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} .btns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 11px;cursor:pointer;font:inherit;font-size:13px}
+.btns button:hover{border-color:var(--gold)}
+.pop b{font-size:14px} .pop .cl{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-top:1px solid #ddd;padding:3px 0}
+#mapmsg{font-size:12px;color:var(--mut);margin-top:6px}
+@media print{header .bar,.btns,#map,.hero{display:none} body{background:#fff} .card,.site{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 5 9v10c0 9 6.4 15.4 15 18 8.6-2.6 15-9 15-18V9L20 3z" fill="none" stroke="#b8893b" stroke-width="2.5"/><path d="M12 24v-7l4-3 4 3 4-3 4 3v7z" fill="#b8893b" opacity=".9"/></svg><div><h1 id="h1"></h1><p id="sub"></p></div></div>
+  <div class="bar"><nav id="nav"></nav><span><button class="lang" id="print"></button> <button class="lang" id="lang"></button></span></div>
+</header>
+<div class="hero" id="hero"></div>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<script id="embedded-data" type="application/json">{"meta": {"version": "v1", "generated": "2026-11-30", "period": "2017-01-01 to 2026-10-31", "note": "All figures computed from the project CSV files by build_platform_data.py. No simulated values."}, "sites": [{"id": "QATTARA", "polygon": [[55.7496, 24.2677], [55.7457, 24.2648], [55.7529, 24.2609]], "centroid": [24.26447, 55.7494]}, {"id": "ALAIN_OASIS", "polygon": [[55.76, 24.218], [55.768, 24.218], [55.768, 24.21]], "centroid": [24.21533, 55.76533]}, {"id": "FAHIDI", "polygon": [[55.3003, 25.2635], [55.3023, 25.2635], [55.3023, 25.2615]], "centroid": [25.26283, 55.30163]}, {"id": "OPEN_ALAIN", "polygon": [[55.68, 24.28], [55.683, 24.28], [55.683, 24.277]], "centroid": [24.279, 55.682]}, {"id": "OPEN_DUBAI", "polygon": [[55.285, 25.25], [55.288, 25.25], [55.288, 25.247]], "centroid": [25.249, 55.287]}, {"id": "CTRL_DESERT", "polygon": [[55.71, 24.325], [55.715, 24.325], [55.715, 24.32]], "centroid": [24.32333, 55.71333]}, {"id": "CTRL_URBAN", "polygon": [[55.764, 24.224], [55.767, 24.224], [55.767, 24.221]], "centroid": [24.223, 55.766]}], "events": [{"id": "E01", "start": "2017-01-23", "end": "2017-01-24", "alain_mm": 17.3, "dubai_mm": 0.4, "flag": "clean", "in_timing_analysis": false}, {"id": "E02", "start": "2020-01-09", "end": "2020-01-14", "alain_mm": 56.5, "dubai_mm": 69.4, "flag": "clean", "in_timing_analysis": true}, {"id": "E03", "start": "2020-03-21", "end": "2020-03-22", "alain_mm": 30.6, "dubai_mm": 22.9, "flag": "clean", "in_timing_analysis": true}, {"id": "E04", "start": "2021-10-03", "end": "2021-10-04", "alain_mm": 18.8, "dubai_mm": 0.5, "flag": "clean", "in_timing_analysis": false}, {"id": "E05", "start": "2023-01-25", "end": "2023-01-27", "alain_mm": 17.7, "dubai_mm": 35.4, "flag": "clean", "in_timing_analysis": false}, {"id": "E06", "start": "2024-02-11", "end": "2024-02-12", "alain_mm": 46.6, "dubai_mm": 31.1, "flag": "clean", "in_timing_analysis": true}, {"id": "E07", "start": "2024-03-04", "end": "2024-03-09", "alain_mm": 67.4, "dubai_mm": 104.7, "flag": "compound", "in_timing_analysis": false}, {"id": "E08", "start": "2024-04-15", "end": "2024-04-17", "alain_mm": 50.5, "dubai_mm": 133.9, "flag": "clean", "in_timing_analysis": true}, {"id": "E09", "start": "2025-12-18", "end": "2025-12-19", "alain_mm": 20.2, "dubai_mm": 29.0, "flag": "clean", "in_timing_analysis": true}, {"id": "E10", "start": "2026-03-21", "end": "2026-03-27", "alain_mm": 111.8, "dubai_mm": 159.9, "flag": "clean", "in_timing_analysis": true}], "window": {"rain": [{"id": "E02", "x": 0.19}, {"id": "E03", "x": 1.1}, {"id": "E04", "x": 1.72}, {"id": "E05", "x": -0.55}, {"id": "E06", "x": -0.55}, {"id": "E07", "x": 0.97}, {"id": "E08", "x": 1.7}, {"id": "E09", "x": 1.3}, {"id": "E10", "x": -0.1}], "placebo": [{"id": "P01", "x": -1.18}, {"id": "P02", "x": -0.64}, {"id": "P03", "x": -0.1}, {"id": "P04", "x": -2.79}, {"id": "P05", "x": -0.8}, {"id": "P07", "x": 0.6}, {"id": "P08", "x": 0.35}, {"id": "P09", "x": 0.28}, {"id": "P10", "x": -1.75}, {"id": "P11", "x": -1.91}, {"id": "P12", "x": -0.9}, {"id": "P13", "x": 0.34}, {"id": "P14", "x": -0.3}, {"id": "P15", "x": -1.41}, {"id": "P16", "x": -0.52}, {"id": "P17", "x": 1.24}, {"id": "P18", "x": -1.62}, {"id": "P19", "x": -0.55}, {"id": "P20", "x": 1.11}, {"id": "P21", "x": 1.25}, {"id": "P22", "x": 0.1}, {"id": "P23", "x": -0.09}, {"id": "P24", "x": 0.33}], "rain_mean": 0.64, "placebo_mean": -0.39, "placebo_sd": 1.06, "placebo_max": 1.25, "vv": {"mwu": 0.026324717851783253, "welch": 0.01367418275432167}, "vh": {"mwu": 0.07834934258935584, "welch": 0.07237364806176813}, "n_rain": 9, "n_placebo": 23}, "timing": {"bins": [{"bin": "0-1", "rain_mean": -0.32, "rain_n": 3, "dry_mean": -0.03, "dry_n": 4, "p": 0.857}, {"bin": "2-4", "rain_mean": 0.53, "rain_n": 4, "dry_mean": -0.72, "dry_n": 11, "p": 0.078}, {"bin": "5-8", "rain_mean": 0.96, "rain_n": 5, "dry_mean": -0.19, "dry_n": 11, "p": 0.145}, {"bin": "9-13", "rain_mean": 0.06, "rain_n": 4, "dry_mean": -0.67, "dry_n": 12, "p": 0.446}], "primary": [{"metric": "open_raw", "rain_mean": 3.0, "dry_mean": -0.02, "n_rain": 6, "n_dry": 19, "mwu": 0.0, "welch": 0.0041}, {"metric": "control_raw", "rain_mean": 2.37, "dry_mean": 0.3, "n_rain": 6, "n_dry": 19, "mwu": 0.0112, "welch": 0.0681}, {"metric": "difference", "rain_mean": 0.63, "dry_mean": -0.32, "n_rain": 6, "n_dry": 19, "mwu": 0.069, "welch": 0.068}], "dry_sd": 1.11}, "site_response": [{"site": "OPEN_ALAIN", "rain_mean": 1.61, "n_rain": 8, "positive": 8, "dry_mean": -0.19, "n_dry": 23, "p": 0.001}, {"site": "CTRL_DESERT", "rain_mean": 1.11, "n_rain": 8, "positive": 7, "dry_mean": 0.09, "n_dry": 24, "p": 0.008}, {"site": "ALAIN_OASIS", "rain_mean": 0.45, "n_rain": 8, "positive": 5, "dry_mean": -0.18, "n_dry": 23, "p": 0.091}, {"site": "QATTARA", "rain_mean": 0.01, "n_rain": 8, "positive": 4, "dry_mean": 0.07, "n_dry": 23, "p": 0.52}, {"site": "CTRL_URBAN", "rain_mean": -0.08, "n_rain": 8, "positive": 3, "dry_mean": -0.07, "n_dry": 23, "p": 0.877}, {"site": "FAHIDI", "rain_mean": 0.18, "n_rain": 8, "positive": 5, "dry_mean": 0.15, "n_dry": 24, "p": 0.782}, {"site": "OPEN_DUBAI", "rain_mean": 0.2, "n_rain": 8, "positive": 5, "dry_mean": 0.15, "n_dry": 24, "p": 0.508}], "baselines": [{"site": "QATTARA", "vv": -10.61, "b11": 0.168, "ndvi": 0.593}, {"site": "ALAIN_OASIS", "vv": -10.91, "b11": 0.228, "ndvi": 0.461}, {"site": "FAHIDI", "vv": -10.0, "b11": 0.3, "ndvi": 0.076}, {"site": "OPEN_ALAIN", "vv": -22.97, "b11": 0.545, "ndvi": 0.095}, {"site": "OPEN_DUBAI", "vv": -6.12, "b11": 0.262, "ndvi": 0.067}, {"site": "CTRL_DESERT", "vv": -23.73, "b11": 0.568, "ndvi": 0.105}, {"site": "CTRL_URBAN", "vv": -2.22, "b11": 0.245, "ndvi": 0.101}], "coherence": {"qattara_pairs": [{"pair": "2018-04-08..04-20", "inside": 0.35, "urban": 0.75}, {"pair": "2018-08-18..08-30", "inside": 0.46, "urban": 0.81}, {"pair": "2018-11-10..11-22", "inside": 0.41, "urban": 0.8}, {"pair": "2019-02-02..02-14", "inside": 0.44, "urban": 0.8}, {"pair": "2019-06-26..07-08", "inside": 0.38, "urban": 0.76}, {"pair": "2019-10-12..10-24", "inside": 0.47, "urban": 0.78}], "fahidi_pairs": [{"pair": "2025-01-13..01-25", "box": 0.94, "wide": 0.81}, {"pair": "2026-06-08..07-02", "box": 0.9, "wide": 0.74}, {"pair": "2026-10-18..11-05", "box": 0.92, "wide": 0.78}], "source": "project report, sections 5.3 and 5.4"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- text (ar / en)
+var T={
+ ar:{title:"Heritage Shield — حالة الدليل",sub:"رصد بالأقمار الصناعية لمواقع التراث الطيني في الإمارات. كل رقم هنا محسوب من ملفات بيانات حقيقية، ولا توجد قيم محاكاة.",
+  tabs:["نظرة عامة","استجابة المطر","المواقع","أحداث المطر","المنهج والحدود"],lang:"English",print:"طباعة / حفظ PDF",hero:["أحداث مطر (2017–2026)","فترات جافة للمقارنة","مواقع ومراجع","أحداث صالحة لتحليل التوقيت"],loc:"خريطة تخطيطية للمواقع (تظهر دائماً، بلا إنترنت)",zoom:{all:"كل المواقع",ain:"العين",dxb:"دبي",abu:"أبوظبي"},tileerr:"صور الأقمار لا تُحمَّل. تحقق من الاتصال بالإنترنت. الخريطة التخطيطية أعلاه تعمل بدونه.",kmnote:"المقياس تقريبي",sat:"أقمار صناعية",street:"خريطة الشوارع",
+  disc:"هذه ليست منظومة إنذار مبكر. لم يُقَس جدار حقيقي، ولا توجد أحداث تلف موثقة. ما يظهر هنا هو ما اختُبر فعلاً، وبشارة حالة الدليل لكل ادعاء.",
+  st:{tested:"مُختبر",partial:"جزئي",inconclusive:"غير حاسم",untested:"غير مُختبر",invalid:"غير صالح",reference:"مرجع"},
+  map:"خريطة المواقع",nomap:"تعذر تحميل الخريطة (يلزم اتصال بالإنترنت). المواقع مسرودة أدناه.",
+  approx:"نقطة تقريبية غير مؤكدة (من دفتر Colab)، ولم يُختبر الموقع",
+  cl:{
+   wet:"اكتشاف ترطيب الأرض بعد المطر (رادار VV)",ret:"احتفاظ الأرض المكشوفة بالرطوبة أكثر من الصحراء",
+   cohin:"تماسك Sentinel-1 داخل النخيل",cohur:"تماسك Sentinel-1 في المحيط العمراني",cohbox:"تماسك Sentinel-1 في الحي (صندوق الاختبار)",
+   disp:"قياس الإزاحة (InSAR)",rainvv:"استجابة VV للمطر",wall:"رطوبة الجدران",opt:"سلسلة بصرية موسمية 2022–2026",
+   valid:"صلاحية المضلع كأرض رملية",all:"أي اختبار",ref:"مرجع للمقارنة، وليس موقعاً تراثياً"},
+  sv:{weak:"ضعيف",strong:"جيد",none:"لا استجابة",weaklean:"ميل ضعيف",ok:"مؤكد",desc:"وصفي فقط",no:"غير ممكن بالرادار وحده"},
+  r:{h:"استجابة الرادار للمطر",lead:"تغير VV (Sentinel-1) في أول 8 أيام بعد المطر، في الأرض المكشوفة بالعين (OPEN_ALAIN)، مقابل فترات جافة بالطريقة نفسها.",
+   k1:"تغير VV الخام بعد المطر",k2:"تغير VV الخام في الفترات الجافة",k3:"الفرق بين الأرض المكشوفة والصحراء",k4:"الدلالة الإحصائية للفرق",
+   k1s:"الترطيب يُكتشف بوضوح",k3s:"داخل نطاق الضجيج، غير حاسم",
+   chart:"الفرق (الموقع − المرجع) لكل حدث ولكل فترة جافة، بنوافذ ثابتة",dry:"فترات جافة",rain:"أحداث مطر",mean:"المتوسط",
+   lagh:"حسب الأيام بعد آخر مطر (صور فردية)",days:"أيام بعد المطر",rd:"أحداث المطر",dd:"الفترات الجافة",
+   primh:"الاختبار الأساسي (متوسط كل حدث، صور 0–8 أيام)",metric:"المقياس",
+   m:{open_raw:"تغير OPEN_ALAIN الخام",control_raw:"تغير المرجع الصحراوي الخام",difference:"الفرق (الموقع − المرجع)"},
+   rh:"استجابة كل موقع للمطر (تغير VV الخام)",site:"الموقع",rm:"أحداث المطر",dm:"الفترات الجافة",p:"p",pos:"موجبة",
+   verdict:"الحكم: الرادار يكشف ترطيب الأرض المكشوفة. ما يميّزها عن الصحراء غير مثبت. وفي المباني والنخيل لا يتغير VV بعد المطر، فهو ليس مقياس رطوبة جدران."},
+  s:{h:"قيم «الأساس» لكل مضلع (وسيط قبل المطر)",vv:"VV (dB)",b11:"B11",ndvi:"NDVI",
+   hint:"OPEN_DUBAI قريب من المضلعات العمرانية (VV بعيد عن −23 dB للأرض الرملية)، فهو غير صالح كأرض مكشوفة."},
+  e:{h:"أحداث المطر (ERA5-Land، 2017–2026)",id:"الحدث",dates:"التاريخ",al:"مطر العين (ملم)",du:"مطر دبي (ملم)",flag:"الحالة",
+   clean:"نظيف",compound:"ملوّث (عاصفتان)",timing:"داخل تحليل التوقيت",yes:"نعم",no:"لا",
+   foot:"التعريف: أيام ≥ 2 ملم بفاصل ≤ يومين، قمة ≥ 10 ملم ومجموع ≥ 15 ملم. المطر من نموذج ERA5-Land (دقة نحو 11 كم) وقد يقلل العواصف الشديدة."},
+  m:{h:"المنهج",items:[
+   "المطر: ERA5-Land اليومي عند مركز كل موقع (متوسط دائرة 15 كم للفهيدي).",
+   "الرادار: Sentinel-1 GRD، متوسط VV وVH داخل المضلع، من نفس المدار والقمر قبل المطر وبعده.",
+   "المرجع: CTRL_DESERT. تُطرح استجابته من استجابة الموقع.",
+   "الفترات الجافة (23 فترة بلا مطر في كل المواقع) تحدد الضجيج الطبيعي للمقارنة.",
+   "التماسك: Sentinel-1 SLC عبر ASF HyP3، بصندوق أو مضلع حول الموقع."],
+   lh:"الحدود",lim:[
+   "لا قياس لجدار حقيقي، ولا حساسات أرضية، ولا أحداث تلف موثقة بتاريخ وموقع.",
+   "6 أحداث مطر صالحة فقط في تحليل التوقيت، وصور قليلة بعد كل حدث.",
+   "المضلع OPEN_ALAIN غير مغطى بالمدار 166 في Sentinel-1A، فصور 2022–2024 من مدار واحد.",
+   "الرادار C-band لا يرى تحت النخيل الكثيف، وVV لا يتغير بالمطر فوق المباني والنخيل.",
+   "ERA5-Land قد يقلل المطر الشديد. وفي مارس 2026 يخالف CHIRPS (111 ملم مقابل 2–6 ملم) ولم يُحسم أيهما أدق.",
+   "مضلع OPEN_DUBAI غير صالح، فلا نتيجة موثوقة في دبي. وقصر الحصن لم يُختبر."],
+   ch:"سجل التغييرات",chl:[
+   "24 نوفمبر 2026 (v1): حُذفت كل القيم الثابتة السابقة (CHHI، درجات المخاطر، الرطوبة، الحرارة، الجداول المالية، «الإزاحة دون المليمتر»، توصيات الترميم).",
+   "أُضيفت أحداث المطر والفترات الجافة وتوقيت الصور وحالة الدليل لكل ادعاء."]},
+  upd:"آخر توليد للبيانات",src:"المصدر: ملفات CSV المشروع عبر build_platform_data.py"},
+ en:{title:"Heritage Shield — Evidence Status",sub:"Satellite monitoring of mud-brick heritage sites in the UAE. Every number is computed from real data files. No simulated values.",
+  tabs:["Overview","Rain response","Sites","Rain events","Method & limits"],lang:"العربية",print:"Print / Save PDF",hero:["Rain events (2017–2026)","Dry comparison periods","Sites and references","Events valid for timing analysis"],loc:"Schematic site map (always visible, works offline)",zoom:{all:"All sites",ain:"Al Ain",dxb:"Dubai",abu:"Abu Dhabi"},tileerr:"Satellite imagery is not loading. Check your internet connection. The schematic map above works without it.",kmnote:"scale approximate",sat:"Satellite",street:"Streets",
+  disc:"This is not an early-warning system. No real wall has been measured and no damage events are documented. What follows is what was actually tested, with an evidence badge per claim.",
+  st:{tested:"Tested",partial:"Partial",inconclusive:"Inconclusive",untested:"Untested",invalid:"Invalid",reference:"Reference"},
+  map:"Site map",nomap:"The map could not load (internet connection needed). Sites are listed below.",
+  approx:"Approximate, unverified point (from the Colab notebook); site not tested",
+  cl:{
+   wet:"Detecting ground wetting after rain (radar VV)",ret:"Bare ground retaining moisture longer than desert",
+   cohin:"Sentinel-1 coherence inside palms",cohur:"Sentinel-1 coherence in the built surroundings",cohbox:"Sentinel-1 coherence in the district (test box)",
+   disp:"Displacement measurement (InSAR)",rainvv:"VV response to rain",wall:"Wall moisture",opt:"Seasonal optical series 2022–2026",
+   valid:"Plot validity as bare sand",all:"Any test",ref:"Comparison reference, not a heritage site"},
+  sv:{weak:"weak",strong:"good",none:"no response",weaklean:"weak lean",ok:"confirmed",desc:"descriptive only",no:"not possible with radar alone"},
+  r:{h:"Radar response to rain",lead:"Change in Sentinel-1 VV in the first 8 days after rain, at the Al Ain bare-ground plot (OPEN_ALAIN), against dry periods processed the same way.",
+   k1:"Raw VV change after rain",k2:"Raw VV change in dry periods",k3:"Bare plot minus desert reference",k4:"Significance of the difference",
+   k1s:"Wetting is clearly detected",k3s:"Within noise, inconclusive",
+   chart:"Difference (site − reference) per event and per dry period, fixed windows",dry:"Dry periods",rain:"Rain events",mean:"mean",
+   lagh:"By days since last rain (single images)",days:"Days after rain",rd:"Rain events",dd:"Dry periods",
+   primh:"Primary test (event means, images 0–8 days)",metric:"Metric",
+   m:{open_raw:"OPEN_ALAIN raw change",control_raw:"Desert reference raw change",difference:"Difference (site − reference)"},
+   rh:"Response of each site to rain (raw VV change)",site:"Site",rm:"Rain events",dm:"Dry periods",p:"p",pos:"positive",
+   verdict:"Verdict: radar detects wetting of bare ground. What distinguishes it from desert is not established. Over buildings and palms VV does not change after rain, so it is not a wall-moisture sensor."},
+  s:{h:"Baseline values per polygon (median before rain)",vv:"VV (dB)",b11:"B11",ndvi:"NDVI",
+   hint:"OPEN_DUBAI resembles the built-up polygons (VV far from the −23 dB of bare sand), so it is invalid as bare ground."},
+  e:{h:"Rain events (ERA5-Land, 2017–2026)",id:"Event",dates:"Dates",al:"Al Ain rain (mm)",du:"Dubai rain (mm)",flag:"Status",
+   clean:"clean",compound:"compound (two storms)",timing:"In timing analysis",yes:"yes",no:"no",
+   foot:"Definition: days ≥ 2 mm grouped with ≤ 2-day gaps, peak ≥ 10 mm and total ≥ 15 mm. Rain is from ERA5-Land (about 11 km) and may underestimate intense storms."},
+  m:{h:"Method",items:[
+   "Rain: daily ERA5-Land at each site centroid (15 km circle mean for Fahidi).",
+   "Radar: Sentinel-1 GRD, mean VV and VH inside the polygon, same orbit and platform before and after rain.",
+   "Reference: CTRL_DESERT. Its response is subtracted from the site's response.",
+   "Dry periods (23 periods with no rain at any site) define the natural noise.",
+   "Coherence: Sentinel-1 SLC via ASF HyP3, box or polygon around the site."],
+   lh:"Limits",lim:[
+   "No real wall measured, no ground sensors, no documented damage events with date and location.",
+   "Only 6 valid rain events in the timing analysis, and few images after each event.",
+   "The OPEN_ALAIN polygon is not covered by orbit 166 of Sentinel-1A, so 2022–2024 images come from one orbit.",
+   "C-band radar cannot see under dense palms, and VV does not change with rain over buildings and palms.",
+   "ERA5-Land may underestimate intense rain. For March 2026 it disagrees with CHIRPS (111 mm vs 2–6 mm); which is right is unresolved.",
+   "The OPEN_DUBAI polygon is invalid, so there is no reliable Dubai result. Qasr Al Hosn is untested."],
+   ch:"Change log",chl:[
+   "24 Nov 2026 (v1): removed all earlier hard-coded values (CHHI, risk scores, moisture, temperature, financial tables, 'sub-millimetre displacement', repair recommendations).",
+   "Added rain events, dry periods, image timing and an evidence badge per claim."]},
+  upd:"Data generated",src:"Source: project CSV files via build_platform_data.py"}
+};
+var lang="ar", DATA=null, MAP=null, tab=0;
+function TX(){return T[lang]}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function f(x,d){return (x>0?"+":"")+x.toFixed(d===undefined?2:d)}
+function pfmt(p){return p<0.001?"<0.001":p.toFixed(3)}
+function badge(k){return '<span class="badge b-'+k+'">'+TX().st[k]+'</span>'}
+function table(head,rows,numFrom){
+  var h="<tr>"+head.map(function(x,i){return '<th'+(i>=numFrom?' class="n"':'')+'>'+esc(x)+'</th>'}).join("")+"</tr>";
+  var b=rows.map(function(r){return "<tr>"+r.map(function(c,i){return '<td'+(i>=numFrom?' class="n"':'')+'>'+c+'</td>'}).join("")+"</tr>"}).join("");
+  return '<div class="tw"><table>'+h+b+"</table></div>";
+}
+function rng(a){var m=Math.min.apply(null,a),M=Math.max.apply(null,a);return m.toFixed(2)+"–"+M.toFixed(2)}
+function sr(site){return DATA.site_response.filter(function(s){return s.site===site})[0]}
+
+// ---------------------------------------------------------------- site metadata (claims carry a status badge)
+var NAMES={QATTARA:["القطارة","Qattara Oasis","palm"],ALAIN_OASIS:["واحة العين","Al Ain Oasis","palm"],FAHIDI:["حي الفهيدي (دبي)","Al Fahidi District (Dubai)","built"],
+ OPEN_ALAIN:["أرض مكشوفة بالعين","Al Ain bare-ground plot","bare"],OPEN_DUBAI:["مضلع دبي المكشوف (غير صالح)","Dubai plot (invalid)","bare"],
+ CTRL_DESERT:["مرجع صحراوي","Desert reference","ref"],CTRL_URBAN:["مرجع عمراني (العين)","Urban reference (Al Ain)","ref"],QASR:["قصر الحصن (أبوظبي)","Qasr Al Hosn (Abu Dhabi)","built"]};
+function claims(id){
+  var l=lang,c=TX().cl,v=TX().sv,co=DATA.coherence,x=sr(id);
+  var rv=function(){return x?(f(x.rain_mean)+" dB vs "+f(x.dry_mean)+" (p "+pfmt(x.p)+")"):""};
+  switch(id){
+   case"OPEN_ALAIN":return [[c.wet,"tested",f(sr("OPEN_ALAIN").rain_mean)+" dB vs "+f(sr("OPEN_ALAIN").dry_mean)],[c.ret,"inconclusive",f(DATA.timing.primary[2].rain_mean)+" vs "+f(DATA.timing.primary[2].dry_mean)+" dB (p "+pfmt(DATA.timing.primary[2].mwu)+")"]];
+   case"QATTARA":return [[c.cohin,"tested",rng(co.qattara_pairs.map(function(p){return p.inside}))+" ("+v.weak+")"],[c.cohur,"tested",rng(co.qattara_pairs.map(function(p){return p.urban}))+" ("+v.strong+")"],[c.rainvv,"tested",v.none+": "+rv()],[c.wall,"untested","—"]];
+   case"FAHIDI":return [[c.cohbox,"tested",rng(co.fahidi_pairs.map(function(p){return p.box}))+" ("+v.strong+")"],[c.disp,"untested","—"],[c.rainvv,"tested",v.none+": "+rv()],[c.wall,"untested","—"]];
+   case"ALAIN_OASIS":return [[c.opt,"partial",v.desc],[c.rainvv,"inconclusive",v.weaklean+": "+rv()],[c.wall,"untested","—"]];
+   case"OPEN_DUBAI":return [[c.valid,"invalid","VV "+DATA.baselines.filter(function(b){return b.site==="OPEN_DUBAI"})[0].vv+" dB"]];
+   case"CTRL_DESERT":case"CTRL_URBAN":return [[c.ref,"reference",""]];
+   case"QASR":return [[c.all,"untested","—"]];
+  }
+  return [];
+}
+function mainStatus(id){var cs=claims(id).map(function(c){return c[1]});
+  if(cs.indexOf("invalid")>-1)return"invalid"; if(id.indexOf("CTRL")===0)return"reference"; if(id==="QASR")return"untested";
+  if(cs.indexOf("tested")>-1)return"partial"; if(cs.indexOf("inconclusive")>-1)return"inconclusive"; return cs.indexOf("partial")>-1?"partial":"untested";}
+var COLOR={tested:"#1f7a4d",partial:"#0b6b88",inconclusive:"#c98a00",untested:"#6b7480",invalid:"#c03030",reference:"#5a5fb0"};
+
+// ---------------------------------------------------------------- views
+
+var QASR_PT=[24.4822,54.3549];
+function popupHtml(id){
+  var n=NAMES[id],cl=claims(id);
+  return '<div class="pop"><b>'+esc(n[lang==="ar"?0:1])+'</b><br><span style="color:#666">'+id+'</span> '+badge(mainStatus(id))+
+   cl.map(function(c){return '<div class="cl"><span>'+esc(c[0])+(c[2]&&c[2]!=="—"?'<br><span style="direction:ltr;unicode-bidi:plaintext;color:#555">'+esc(c[2])+'</span>':'')+'</span>'+badge(c[1])+'</div>'}).join("")+'</div>';
+}
+function pointOf(id){
+  if(id==="QASR")return QASR_PT;
+  var s=DATA.sites.filter(function(x){return x.id===id})[0]; return s?s.centroid:null;
+}
+function locatorPanel(title,ids){
+  var W=300,H=230,pad=34,pts=ids.map(function(id){return {id:id,p:pointOf(id)}}).filter(function(x){return x.p});
+  var lats=pts.map(function(x){return x.p[0]}),lons=pts.map(function(x){return x.p[1]});
+  var mnLa=Math.min.apply(null,lats),mxLa=Math.max.apply(null,lats),mnLo=Math.min.apply(null,lons),mxLo=Math.max.apply(null,lons);
+  var cosl=Math.cos((mnLa+mxLa)/2*Math.PI/180),dx=Math.max((mxLo-mnLo)*cosl,0.01),dy=Math.max(mxLa-mnLa,0.01);
+  var sc=Math.min((W-2*pad)/dx,(H-2*pad-14)/dy),cx=(mnLo+mxLo)/2,cy=(mnLa+mxLa)/2;
+  var X=function(lo){return W/2+(lo-cx)*cosl*sc},Y=function(la){return H/2-7-(la-cy)*sc};
+  var km=Math.max(1,Math.round(((W-2*pad)/sc*111)/4)); var barPx=km/111*sc;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="direction:ltr" role="img"><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="none"/>';
+  s+='<line x1="12" x2="'+(12+barPx)+'" y1="'+(H-10)+'" y2="'+(H-10)+'" stroke="var(--mut)" stroke-width="2"/><text x="'+(16+barPx)+'" y="'+(H-6)+'">~'+km+' km</text>';
+  pts.forEach(function(x,i){
+    var st=mainStatus(x.id),px=X(x.p[1]),py=Y(x.p[0]),dyl=({ALAIN_OASIS:17,QATTARA:16,CTRL_DESERT:-11,CTRL_URBAN:-11}[x.id]||-11);
+    s+='<circle cx="'+px+'" cy="'+py+'" r="8" fill="'+COLOR[st]+'" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>'+x.id+' — '+TX().st[st]+'</title></circle>';
+    s+='<text x="'+px+'" y="'+(py+dyl)+'" text-anchor="middle" style="font-weight:600">'+x.id.replace("_"," ")+'</text>';
+  });
+  return '<div><h4>'+title+'</h4>'+s+'</svg></div>';
+}
+function locator(){
+  var z=TX().zoom;
+  return '<div class="loc">'+locatorPanel(z.ain+" · Al Ain",["ALAIN_OASIS","QATTARA","OPEN_ALAIN","CTRL_DESERT","CTRL_URBAN"])+
+         locatorPanel(z.dxb+" · Dubai",["FAHIDI","OPEN_DUBAI"])+locatorPanel(z.abu+" · Abu Dhabi",["QASR"])+'</div><div style="font-size:11px;color:var(--mut);margin-top:4px">'+TX().kmnote+'</div>';
+}
+function vOverview(){
+  var ids=["ALAIN_OASIS","QATTARA","FAHIDI","QASR","OPEN_ALAIN","OPEN_DUBAI","CTRL_DESERT","CTRL_URBAN"],z=TX().zoom;
+  var cards=ids.map(function(id){var n=NAMES[id],cl=claims(id);
+    var extra=id==="QASR"?'<div class="sub">'+TX().approx+'</div>':'';
+    return '<div class="site"><h3>'+esc(n[lang==="ar"?0:1])+'</h3><div class="sub">'+id+' '+badge(mainStatus(id))+'</div>'+extra+
+      cl.map(function(c){return '<div class="claim"><span>'+esc(c[0])+(c[2]&&c[2]!=="—"?'<br><span style="color:var(--mut);direction:ltr;unicode-bidi:plaintext">'+esc(c[2])+'</span>':'')+'</span>'+badge(c[1])+'</div>'}).join("")+'</div>'}).join("");
+  var leg=["tested","partial","inconclusive","untested","invalid","reference"].map(badge).join("");
+  return '<div class="note">'+TX().disc+'</div>'+
+   '<div class="card"><h2>'+TX().loc+'</h2><div class="legend">'+leg+'</div>'+locator()+'</div>'+
+   '<div class="card"><h2>'+TX().map+'</h2><div class="btns" id="zbtns"><button data-z="all">'+z.all+'</button><button data-z="ain">'+z.ain+'</button><button data-z="dxb">'+z.dxb+'</button><button data-z="abu">'+z.abu+'</button></div><div id="map"></div><div id="mapmsg"></div></div>'+
+   '<div class="grid">'+cards+'</div>';
+}
+var ZOOM={all:[[24.2,54.3],[25.3,55.8]],ain:[[24.205,55.67],[24.285,55.78]],dxb:[[25.245,55.28],[25.268,55.306]],abu:[[24.47,54.34],[24.495,54.37]]};
+function initMap(){
+  var el=document.getElementById("map"); if(!el)return;
+  var Lf=window.L;
+  if(typeof Lf==="undefined"||!Lf||!Lf.map){el.innerHTML='<div class="nomap">'+TX().nomap+'</div>';return}
+  try{
+    if(MAP){MAP.remove();MAP=null}
+    MAP=Lf.map("map",{scrollWheelZoom:false}).setView([24.7,55.0],8);
+    var sat=Lf.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Tiles © Esri"});
+    var osm=Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+    var base={};base[TX().sat]=sat;base[TX().street]=osm; sat.addTo(MAP); Lf.control.layers(base).addTo(MAP);
+    var errs=0; sat.on("tileerror",function(){errs++; if(errs===3){var m=document.getElementById("mapmsg"); if(m)m.textContent=TX().tileerr}});
+    var all=[];
+    DATA.sites.forEach(function(s){var ll=s.polygon.map(function(p){return[p[1],p[0]]}),st=mainStatus(s.id);
+      Lf.polygon(ll,{color:COLOR[st],weight:3,fillOpacity:.5}).addTo(MAP).bindPopup(popupHtml(s.id));
+      Lf.circleMarker(s.centroid,{radius:11,color:COLOR[st],weight:3,fillColor:COLOR[st],fillOpacity:.25}).addTo(MAP).bindPopup(popupHtml(s.id)).bindTooltip(s.id);
+      all=all.concat(ll)});
+    Lf.circleMarker(QASR_PT,{radius:10,color:COLOR.untested,weight:3,dashArray:"4",fillOpacity:.2}).addTo(MAP).bindPopup(popupHtml("QASR")).bindTooltip("QASR AL HOSN");
+    all.push(QASR_PT); MAP.fitBounds(all,{padding:[30,30]});
+    document.getElementById("zbtns").addEventListener("click",function(e){var k=e.target.getAttribute("data-z"); if(k)MAP.fitBounds(ZOOM[k],{padding:[10,10]})});
+    setTimeout(function(){MAP.invalidateSize()},300);
+  }catch(err){el.innerHTML='<div class="nomap">'+TX().nomap+'</div>'}
+}
+function hero(){
+  var w=DATA.window;
+  var v=[DATA.events.length,w.n_placebo,DATA.sites.length,DATA.events.filter(function(e){return e.in_timing_analysis}).length];
+  document.getElementById("hero").innerHTML=TX().hero.map(function(l,i){return '<div class="hk"><b>'+v[i]+'</b><span>'+l+'</span></div>'}).join("");
+}
+function chart(){
+  var w=DATA.window,W=820,H=150,pad=30,all=w.rain.concat(w.placebo).map(function(d){return d.x});
+  var mn=Math.floor(Math.min.apply(null,all)-0.3),mx=Math.ceil(Math.max.apply(null,all)+0.3);
+  var X=function(v){return pad+(v-mn)/(mx-mn)*(W-2*pad)};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(TX().r.chart)+'" style="direction:ltr">';
+  for(var t=mn;t<=mx;t++){s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="18" y2="'+(H-28)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(H-12)+'" text-anchor="middle">'+t+'</text>'}
+  s+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="14" y2="'+(H-28)+'" stroke="var(--mut)" stroke-dasharray="4"/>';
+  var rows=[[w.placebo,45,"#6b7480",w.placebo_mean,TX().r.dry],[w.rain,95,"#0b6b88",w.rain_mean,TX().r.rain]];
+  rows.forEach(function(r,ri){
+    r[0].forEach(function(d,i){var jy=r[1]+((i%3)-1)*7;s+='<circle cx="'+X(d.x)+'" cy="'+jy+'" r="5" fill="'+r[2]+'" fill-opacity=".75"><title>'+d.id+': '+f(d.x)+' dB</title></circle>'});
+    s+='<line x1="'+X(r[3])+'" x2="'+X(r[3])+'" y1="'+(r[1]-20)+'" y2="'+(r[1]+20)+'" stroke="'+r[2]+'" stroke-width="3"/><text x="'+(X(r[3])+4)+'" y="'+(r[1]-22)+'">'+TX().r.mean+' '+f(r[3])+'</text>';
+    s+='<text x="4" y="'+(r[1]+4)+'" style="font-weight:600">'+esc(r[4])+' ('+r[0].length+')</text>'});
+  return s+'</svg>';
+}
+function vRain(){
+  var R=TX().r,tm=DATA.timing,P=tm.primary,o=P[0],c=P[1],d=P[2];
+  var kp='<div class="kpis"><div class="kpi"><b>'+f(o.rain_mean)+' dB</b><span>'+R.k1+' (n='+o.n_rain+') — '+R.k1s+'</span></div>'+
+   '<div class="kpi"><b>'+f(o.dry_mean)+' dB</b><span>'+R.k2+' (n='+o.n_dry+')</span></div>'+
+   '<div class="kpi"><b>'+f(d.rain_mean)+' vs '+f(d.dry_mean)+'</b><span>'+R.k3+' — '+R.k3s+'</span></div>'+
+   '<div class="kpi"><b>p = '+pfmt(d.mwu)+'</b><span>'+R.k4+' (Mann-Whitney)</span></div></div>';
+  var tl=table([R.days,R.rd,R.dd,R.p],tm.bins.map(function(b){return [b.bin,f(b.rain_mean)+" ("+b.rain_n+")",f(b.dry_mean)+" ("+b.dry_n+")",pfmt(b.p)]}),1);
+  var tp=table([R.metric,R.rd,R.dd,"Mann-Whitney p","Welch p"],P.map(function(x){return [esc(R.m[x.metric]),f(x.rain_mean)+" (n="+x.n_rain+")",f(x.dry_mean)+" (n="+x.n_dry+")",pfmt(x.mwu),pfmt(x.welch)]}),1);
+  var rs=table([R.site,R.rm,R.dm,R.p],DATA.site_response.map(function(s){return [esc(NAMES[s.site][lang==="ar"?0:1])+' <span style="color:var(--mut)">'+s.site+'</span>',f(s.rain_mean)+" ("+s.positive+"/"+s.n_rain+" "+R.pos+")",f(s.dry_mean)+" ("+s.n_dry+")",pfmt(s.p)]}),1);
+  return '<div class="card"><h2>'+R.h+'</h2><p>'+R.lead+'</p>'+kp+'<div class="note" style="background:var(--okbg);color:var(--ok)">'+R.verdict+'</div></div>'+
+   '<div class="card"><h3>'+R.chart+'</h3>'+chart()+'</div>'+
+   '<div class="card"><h3>'+R.primh+'</h3>'+tp+'<h3>'+R.lagh+'</h3>'+tl+'<p style="color:var(--mut);font-size:12px">σ(dry) = '+tm.dry_sd+' dB</p></div>'+
+   '<div class="card"><h3>'+R.rh+'</h3>'+rs+'</div>';
+}
+function vSites(){
+  var S=TX().s,b=DATA.baselines.map(function(x){return [esc(NAMES[x.site][lang==="ar"?0:1])+' <span style="color:var(--mut)">'+x.site+'</span>',x.vv.toFixed(2),x.b11.toFixed(3),x.ndvi.toFixed(3)]});
+  var co=DATA.coherence,E=lang==="ar"?["الزوج","داخل النخيل","المحيط العمراني"]:["Pair","Inside palms","Built surroundings"];
+  var cq=table(E,co.qattara_pairs.map(function(p){return [p.pair,p.inside.toFixed(2),p.urban.toFixed(2)]}),1);
+  var F=lang==="ar"?["الزوج","صندوق الحي","المحيط الأوسع"]:["Pair","District box","Wider area"];
+  var cf=table(F,co.fahidi_pairs.map(function(p){return [p.pair,p.box.toFixed(2),p.wide.toFixed(2)]}),1);
+  return '<div class="card"><h2>'+S.h+'</h2>'+table([TX().r.site,S.vv,S.b11,S.ndvi],b,1)+'<p class="note" style="margin-top:10px">'+S.hint+'</p></div>'+
+   '<div class="card"><h3>'+(lang==="ar"?"تماسك Sentinel-1: القطارة":"Sentinel-1 coherence: Qattara")+'</h3>'+cq+
+   '<h3>'+(lang==="ar"?"تماسك Sentinel-1: الفهيدي":"Sentinel-1 coherence: Fahidi")+'</h3>'+cf+
+   '<p style="color:var(--mut);font-size:12px">'+(lang==="ar"?"التماسك شرط لقياس الحركة وليس قياساً لها. لم تُقَس إزاحة. المصدر: تقرير المشروع (5.3 و5.4).":"Coherence is a precondition for measuring motion, not a measurement of it. No displacement was measured. Source: project report (5.3, 5.4).")+'</p></div>';
+}
+function vEvents(){
+  var E=TX().e,rows=DATA.events.map(function(e){return [e.id,e.start+" → "+e.end,e.alain_mm.toFixed(1),e.dubai_mm.toFixed(1),E[e.flag],e.in_timing_analysis?E.yes:E.no]});
+  return '<div class="card"><h2>'+E.h+'</h2>'+table([E.id,E.dates,E.al,E.du,E.flag,E.timing],rows,2)+'<p style="color:var(--mut);font-size:12px">'+E.foot+'</p></div>';
+}
+function vMethod(){
+  var M=TX().m;
+  return '<div class="card"><h2>'+M.h+'</h2><ul>'+M.items.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+   '<h3>'+M.lh+'</h3><ul>'+M.lim.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+   '<h3>'+M.ch+'</h3><ul>'+M.chl.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul></div>';
+}
+function render(){
+  var l=TX(); document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.getElementById("h1").textContent=l.title; document.getElementById("sub").textContent=l.sub;
+  document.getElementById("lang").textContent=l.lang; document.getElementById("print").textContent=l.print; hero();
+  document.getElementById("nav").innerHTML=l.tabs.map(function(t,i){return '<button class="'+(i===tab?"on":"")+'" data-i="'+i+'">'+t+'</button>'}).join("");
+  document.getElementById("main").innerHTML=[vOverview,vRain,vSites,vEvents,vMethod][tab]();
+  document.getElementById("foot").textContent=l.upd+": "+DATA.meta.generated+" | "+l.src+" | v"+DATA.meta.version.replace("v","");
+  if(tab===0)initMap();
+}
+document.getElementById("nav").addEventListener("click",function(e){var i=e.target.getAttribute("data-i");if(i!==null){tab=+i;render()}});
+document.getElementById("print").addEventListener("click",function(){window.print()});
+document.getElementById("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";render()});
+function start(d){DATA=d;render()}
+fetch("data/platform.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){
+  try{start(JSON.parse(document.getElementById("embedded-data").textContent))}catch(e){document.getElementById("main").textContent="Data could not be loaded."}});
+</script>
+</body>
+</html>
